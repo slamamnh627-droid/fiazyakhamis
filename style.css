@@ -1,0 +1,333 @@
+/* ==================================== */
+/* 1. الإعدادات الأساسية والثوابت (Variables) */
+/* ==================================== */
+:root {
+    --primary-color: #1a4d8c; /* كحلي هادئ وعميق - احترافي */
+    --secondary-color: #00b894; /* أخضر فيروزي (Teal) - للنجاح والتأكيد */
+    --text-color: #34495e; /* لون نص غامق ودافئ */
+    --bg-color: #f5f7fa; /* خلفية ناعمة جداً */
+    --card-bg: #ffffff; /* خلفية البطاقات بيضاء ناصعة */
+    --shadow-light: 0 4px 18px rgba(0, 0, 0, 0.09); /* ظل ناعم وواضح */
+    --shadow-hover: 0 6px 22px rgba(0, 0, 0, 0.18); /* ظل أكبر عند التحويم */
+    --font-family: 'Cairo', sans-serif;
+}
+
+/* التنسيق العام */
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    direction: rtl; 
+    text-align: right;
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 30px 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.header-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+/* ==================================== */
+/* 2. شريط التنقل (Nav) */
+/* ==================================== */
+nav {
+    display: flex;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav button, .nav-link-button {
+    background-color: transparent;
+    color: var(--text-color);
+    border: none;
+    padding: 12px 25px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+nav button.active-nav, nav button:hover, .nav-link-button:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(26, 77, 140, 0.5);
+}
+
+/* تم إزالة تنسيق PDF لأن الزر حذف من HTML */
+
+/* ==================================== */
+/* 3. أقسام المحتوى (Sections) */
+/* ==================================== */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.content-section {
+    padding: 40px;
+    background-color: var(--card-bg);
+    border-radius: 18px; /* زيادة التدوير */
+    box-shadow: var(--shadow-light);
+    margin-bottom: 30px;
+    display: none;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.section-description {
+    color: #7f8c8d;
+    font-style: italic;
+    margin-top: -20px;
+    margin-bottom: 35px;
+    border-right: 3px solid #ccc;
+    padding-right: 15px;
+}
+
+/* ==================================== */
+/* 4. تنسيق مُحدد الفصول (Chapter Selector) */
+/* ==================================== */
+.chapter-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.chapter-selector button {
+    background-color: #f0f3f5;
+    color: var(--text-color);
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    font-size: 0.95rem; 
+}
+
+.chapter-selector button:hover, .chapter-selector button.selected {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(26, 77, 140, 0.4);
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+}
+
+/* ==================================== */
+/* 5. تنسيق مساعد الذكاء الاصطناعي (AI Assistant) */
+/* ==================================== */
+.ai-chat-box {
+    background-color: #f7f9fc;
+    border-radius: 12px;
+    padding: 20px;
+    height: 450px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.ai-response-area {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding-bottom: 10px;
+}
+
+.ai-message {
+    max-width: 85%;
+    padding: 14px; /* زيادة حجم الفقاعة */
+    border-radius: 18px; /* زيادة التدوير */
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    word-wrap: break-word;
+}
+
+/* فقاعة الروبوت - تظهر على اليمين في RTL */
+.bot-message {
+    background-color: var(--card-bg); 
+    color: var(--text-color);
+    border: 1px solid #e0e6ed;
+    margin-right: auto; 
+    border-top-right-radius: 5px; /* شكل فقاعة محادثة */
+}
+
+/* فقاعة المستخدم - تظهر على اليسار في RTL */
+.user-message {
+    background-color: var(--primary-color);
+    color: white;
+    margin-left: auto; 
+    border-top-left-radius: 5px; /* شكل فقاعة محادثة */
+}
+
+.user-input-area {
+    display: flex;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e0e6ed;
+}
+
+#user-query {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-family: var(--font-family);
+}
+
+.user-input-area button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: 600;
+}
+
+.user-input-area button:hover {
+    background-color: #008f71;
+}
+
+/* ==================================== */
+/* 6. الأجزاء المتبقية (Cards, Footer) */
+/* ==================================== */
+.question-card, .lecture-card {
+    padding: 25px;
+    margin-bottom: 18px;
+    border-radius: 12px; /* زيادة التدوير */
+    background-color: #fefefe;
+    border: 1px solid #e0e6ed;
+    transition: all 0.3s ease;
+}
+
+.question-card:hover, .lecture-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.lecture-card a {
+    color: var(--secondary-color);
+    font-weight: 700;
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+
+.lecture-card a:hover {
+    text-decoration: underline;
+}
+
+.question-card button, #submit-quiz {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    margin-top: 15px;
+    cursor: pointer;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 3px 6px rgba(0, 184, 148, 0.4);
+}
+
+.question-card button:hover, #submit-quiz:hover:not(:disabled) {
+    background-color: #008f71;
+    transform: translateY(-1px);
+}
+
+#submit-quiz:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.solution-text {
+    background-color: #e6f6f3; 
+    border-right: 5px solid var(--secondary-color);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    /* white-space: pre-wrap; تم حذفه لزيادة سلاسة النص */
+    font-family: var(--font-family); 
+    color: var(--text-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result-box {
+    text-align: center;
+    padding: 30px;
+    border: 3px dashed var(--primary-color);
+    border-radius: 15px;
+    margin-top: 30px;
+    background-color: #fefefe;
+}
+
+.result-box h3 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+footer {
+    background-color: var(--text-color);
+    color: white;
+    text-align: center;
+    padding: 18px 0;
+    margin-top: 50px;
+    font-size: 1.1em;
+    font-weight: 600;
+}

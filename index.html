@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>مساعدك بالفيزياء</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعد الذكي لفيزياء الخامس العلمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fas fa-atom"></i> المساعد الذكي لفيزياء الخامس العلمي</h1>
+        </div>
+    </header>
+
+    <nav>
+        <button id="nav-lectures" onclick="showSection('lectures')"><i class="fas fa-video"></i> المحاضرات</button>
+        <button id="nav-assignments" onclick="showSection('assignments')"><i class="fas fa-book-open"></i> الواجبات والحلول</button>
+        <button id="nav-quiz" onclick="showSection('quiz')"><i class="fas fa-pencil-alt"></i> الامتحانات السريعة</button>
+        <button id="nav-ai-assistant" onclick="showSection('ai-assistant')"><i class="fas fa-robot"></i> مساعد الذكاء الاصطناعي</button> 
+        <button id="nav-textbook-viewer" onclick="showSection('textbook-viewer')"><i class="fas fa-file-alt"></i> عارض الملزمة</button>
+    </nav>
+
+    <main>
+        <section id="lectures" class="content-section active">
+            <h2><i class="fab fa-youtube"></i> محاضرات اليوتيوب </h2>
+            <p class="section-description">جميع محاضرات منهج الفيزياء الخامس العلمي ضمن قائمة التشغيل المرفقة.</p>
+            <div id="lecture-list" class="content-grid">
+                </div>
+        </section>
+
+        <section id="assignments" class="content-section">
+            <h2><i class="fas fa-clipboard-list"></i> الواجبات والأمثلة المحلولة</h2>
+            <p class="section-description">اختر جزء الفصل الذي تود مراجعة واجباته وحلوله المفصلة. (مقسّم إلى 8 أجزاء)</p>
+            
+            <div id="assignment-chapter-selector" class="chapter-selector">
+                </div>
+
+            <div id="assignment-list" class="content-grid">
+                </div>
+        </section>
+
+        <section id="quiz" class="content-section">
+            <h2><i class="fas fa-graduation-cap"></i> امتحانات سريعة</h2>
+            <p class="section-description">اختر جزء الفصل الذي تود إجراء امتحان سريع فيه. (مقسّم إلى 8 أجزاء)</p>
+            
+            <div id="quiz-chapter-selector" class="chapter-selector">
+                </div>
+            
+            <div id="quiz-container">
+                <button id="submit-quiz" onclick="submitQuiz()" disabled><i class="fas fa-check"></i> تسليم الامتحان والتصحيح</button>
+            </div>
+            <div id="quiz-result" class="hidden result-box">
+                </div>
+        </section>
+        
+        <section id="ai-assistant" class="content-section">
+            <h2><i class="fas fa-robot"></i> مساعد الفيزياء الذكي</h2>
+            <p class="section-description">يمكنك السؤال عن أي تعريف، قانون، أو مفهوم في المنهج أو الفيزياء العامة ليقدم لك إجابة دقيقة. (مثال: ما هو قانون نيوتن الثالث؟).</p>
+            
+            <div class="ai-chat-box">
+                <div id="ai-response-area" class="ai-response-area">
+                    <div class="ai-message bot-message">
+                        <i class="fas fa-robot"></i> أهلاً! أنا مساعدكِ في فيزياء الخامس العلمي والفيزياء العامة. كيف يمكنني المساعدة اليوم؟
+                    </div>
+                </div>
+                
+                <div class="user-input-area">
+                    <input type="text" id="user-query" placeholder="اكتبي سؤالك هنا (اضغطي Enter للإرسال)..." onkeydown="handleQueryEnter(event)">
+                    <button onclick="sendQuery()"><i class="fas fa-paper-plane"></i> إرسال</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="textbook-viewer" class="content-section">
+            <h2><i class="fas fa-book"></i> عارض محتوى الملزمة</h2>
+            <p class="section-description">عرض أهم المفاهيم والقوانين من المنهج بنسق نظيف ومباشر.</p>
+            <div id="textbook-selector" class="chapter-selector">
+                </div>
+            <div id="textbook-content-area" class="solution-text" style="max-height: 400px; overflow-y: auto;">
+                <p><strong>اختر جزء الفصل من الأعلى لبدء عرض محتواه.</strong></p>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer>
+        <p>صنع هذا التطبيق من قبل آمنة</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
